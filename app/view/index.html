@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小学生研学</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .card-img-top {
+            border-radius: 20px 20px 0 0;
+            height: 200px;
+            object-fit: cover;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .hero-section {
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        .activity-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .activity-card .price-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .activity-card .date-tag {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">小学生研学</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/activity/index">活动列表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/teacher/index">带队老师</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/user/center">个人中心</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1>探索世界 · 收获成长</h1>
+            <p>为小学生打造的专业研学平台，让每一次出行都成为难忘的学习经历</p>
+        </div>
+    </div>
+
+    <div class="container mt-4 pb-6">
+        <h2 class="text-center text-white mb-6">热门活动</h2>
+        <div class="row">
+            {volist name="activities" id="activity"}
+            <div class="col-md-4 mb-6">
+                <div class="card activity-card">
+                    <div class="price-tag">¥{$activity.price}</div>
+                    <img src="{$activity.cover_image|default='https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20educational%20field%20trip%20for%20children&image_size=square_hd'}" class="card-img-top" alt="{$activity.title}">
+                    <div class="date-tag">{$activity.start_time|date='Y-m-d'}</div>
+                    <div class="card-body">
+                        <h5 class="card-title">{$activity.title}</h5>
+                        <p class="card-text">{$activity.description|mb_substr=0,80}...</p>
+                        <a href="/activity/detail/{$activity.id}" class="btn btn-primary w-100">查看详情</a>
+                    </div>
+                </div>
+            </div>
+            {/volist}
+        </div>
+    </div>
+
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p>© 2026 小学生研学平台 | 让成长更有意义</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{$activity.title}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        .footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .activity-header {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .activity-header img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        .activity-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px;
+        }
+        .activity-info h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .activity-info p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .section-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 30px 0 20px;
+        }
+        .teacher-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            text-align: center;
+        }
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .teacher-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0;
+        }
+        .teacher-card .card-body {
+            padding: 20px;
+        }
+        .teacher-card h5 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .price-card {
+            position: sticky;
+            top: 20px;
+        }
+        .price-card .card-body {
+            padding: 30px;
+        }
+        .price-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        .price-card p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">小学生研学</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/activity/index">活动列表</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/teacher/index">带队老师</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/user/center">个人中心</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 mb-6">
+        <div class="activity-header">
+            <img src="{$activity.cover_image|default='https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20educational%20field%20trip%20for%20children&image_size=landscape_16_9'}" alt="{$activity.title}">
+            <div class="activity-info">
+                <h1>{$activity.title}</h1>
+                <p>
+                    <span>开始时间：{$activity.start_time|date='Y-m-d H:i'}</span>
+                    <span class="ms-4">结束时间：{$activity.end_time|date='Y-m-d H:i'}</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="section-title">活动详情</h2>
+                        <div class="mt-2">{$activity.description}</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="section-title">带队老师</h2>
+                        <div class="row mt-4">
+                            {volist name="activity.teachers" id="teacher"}
+                            <div class="col-md-3 mb-4">
+                                <div class="teacher-card">
+                                    <img src="{$teacher.avatar|default='https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=friendly%20teacher%20portrait&image_size=square'}" alt="{$teacher.name}">
+                                    <div class="card-body">
+                                        <h5>{$teacher.name}</h5>
+                                        <a href="/teacher/detail/{$teacher.id}" class="btn btn-primary btn-sm w-100">查看详情</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {/volist}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card price-card">
+                    <div class="card-body">
+                        <h3>¥{$activity.price}</h3>
+                        <p>包含保险费用</p>
+                        <a href="/activity/报名/{$activity.id}" class="btn btn-primary w-100 mb-3">立即报名</a>
+                        <a href="/activity/share/{$activity.id}" class="btn btn-success w-100">分享活动</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p>© 2026 小学生研学平台 | 让成长更有意义</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
